@@ -115,7 +115,7 @@ async function derive(pw){const m=JSON.parse(new TextDecoder().decode(await getB
 async function unlock(){await dec(await getBuf('data/check.enc'));cat=JSON.parse(new TextDecoder().decode(await dec(await getBuf('data/catalog.enc'))))}
 async function media(name,type){if(urls[name])return urls[name];const u=URL.createObjectURL(new Blob([await dec(await getBuf('data/'+name+'.enc'))],{type}));urls[name]=u;return u}
 const SK='lh-seen';let seen={},cur=null;try{seen=JSON.parse(localStorage.getItem(SK)||'{}')}catch(x){}
-function all(){return cat.groups.flatMap((g,gi)=>g.eps.map((e,i)=>({...e,g:g.name,code:(g.code||({'giai-tri':'GT','affiliate':'AF'})[g.key]||String(g.key||'g'+gi).slice(0,2).toUpperCase())+'-'+String(i+1).padStart(2,'0')})))}
+function all(){return cat.groups.flatMap((g,gi)=>g.eps.map((e,i)=>({...e,g:g.name,code:(g.code||({'giai-tri':'GT','affiliate':'AF','suc-khoe':'SK'})[g.key]||String(g.key||'g'+gi).slice(0,2).toUpperCase())+'-'+String(i+1).padStart(2,'0')})))}
 async function open(e,play){cur=e.id;toc();$('nowTag').textContent=e.code+' · '+e.g+' · '+e.dur;$('nowTitle').textContent=e.t;$('nowTk').innerHTML=e.tk.map((x,i)=>`<li><b>${i+1}</b><span>${esc(x)}</span></li>`).join('');
  $('nowDoc').href=safeUrl(e.doc);const v=$('player');v.removeAttribute('src');$('vload').hidden=false;$('vload').textContent='Đang giải mã video...';
  try{v.poster=await media(e.poster,'image/jpeg');v.src=await media(e.video,'video/mp4');$('vload').hidden=true;if(play){$('xem').scrollIntoView();v.play().catch(()=>{})}}catch(x){$('vload').textContent='Không tải được video, thử tải lại trang.'}}
